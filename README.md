@@ -1,7 +1,25 @@
-## Requirements
+# LangChain Demo App
 
-- Python 3.12+
+A minimal learning project to explore LangChain.
+
+## Tech Stack
+
+- Python 3.13
+- LangChain
+- Streamlit
+- OpenAI API
+- FAISS vector store
 - Poetry
+
+## Architecture
+
+CLI uses same RAG agent as the Streamlit app. Share backend processing.
+
+```bash
+cli.py ─┐
+        ├──→ agents.py → tools.py (RAG) → vectorstore.py
+app.py ─┘
+```
 
 ## Setup
 
@@ -28,7 +46,6 @@ make run
 poetry run ai-chat
 ```
 
-## Project layout
+## Sample Questions
 
-- `src/ai_agent_app/app.py` - Streamlit UI entrypoint.
-- `src/ai_agent_app/cli.py` - CLI entrypoint.
+Ask a coffee question like "Can you explain the difference between a latte and a cappuccino?"

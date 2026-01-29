@@ -1,23 +1,26 @@
 [project]
-name = "ai-agent-app"
+name = "langchain-demo"
 version = "0.1.0"
 description = ""
-authors = [
-    { name = "yukaty", email = "254470+yukaty@users.noreply.github.com" },
-]
+authors = [{ name = "yukaty" }]
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13,<3.14"
 dependencies = [
     "streamlit (>=1.52.2,<2.0.0)",
     "openai (>=2.14.0,<3.0.0)",
     "python-dotenv (>=1.2.1,<2.0.0)",
+    "langchain (==1.2.7)",
+    "langchain-openai (==1.1.7)",
+    "langchain-community (==0.4.1)",
+    "ddgs (==9.10.0)",
+    "faiss-cpu (==1.13.2)",
 ]
 
 [tool.poetry]
-packages = [{ include = "ai_agent_app", from = "src" }]
+packages = [{ include = "demo", from = "src" }]
 
 [tool.poetry.scripts]
-ai-chat = "ai_agent_app.cli:main"
+ai-chat = "demo.cli:main"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
